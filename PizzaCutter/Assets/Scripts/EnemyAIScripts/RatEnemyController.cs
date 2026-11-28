@@ -13,7 +13,7 @@ public class RatEnemyController : MonoBehaviour
     [Header("Enemy Drops")]
     [SerializeField] private GameObject xpOrbPrefab;
     [SerializeField] private GameObject healthPickupPrefab;
-   
+
     [Header("VFX")]
     [SerializeField] private GameObject hitVFXPrefab;
     [SerializeField] private float vfxDestroyDelay = 2f;
@@ -34,6 +34,7 @@ public class RatEnemyController : MonoBehaviour
     private NavMeshAgent agent;
     private Rigidbody rb;
     private float currentHealth;
+    private float infiniteModeHealthMultiplier = 1f;
     private float contactDamageTimer;
 
     //EnemyData values after the current level's difficulty multipliers are applied
@@ -55,7 +56,7 @@ public class RatEnemyController : MonoBehaviour
             return;
         }
 
-        scaledMaxHealth = enemyData.maxHealth * LevelManager.HealthMultiplier;
+        scaledMaxHealth = enemyData.maxHealth * LevelManager.HealthMultiplier * infiniteModeHealthMultiplier;
         scaledAttackDamage = enemyData.attackDamage * LevelManager.DamageMultiplier;
         scaledXpReward = Mathf.RoundToInt(enemyData.xpReward * LevelManager.XpMultiplier);
 
@@ -155,9 +156,9 @@ public class RatEnemyController : MonoBehaviour
     }
 
     //private void OnTriggerStay(Collider other)
-   // {
-        
-     //   TryDamagePlayer(other.transform);
+    // {
+
+    //   TryDamagePlayer(other.transform);
     //}
 
     private void OnCollisionStay(Collision collision)
@@ -225,7 +226,7 @@ public class RatEnemyController : MonoBehaviour
         if (playerHealth == null)
             return;
 
-        
+
         playerHealth.TakeDamage(scaledAttackDamage);
         contactDamageTimer = Mathf.Max(0.1f, enemyData.attackCooldown);
 
@@ -238,7 +239,7 @@ public class RatEnemyController : MonoBehaviour
         if (isDead)
             return;
         GetComponent<EnemyHitFlash>().TriggerFlash();
-        
+
         currentHealth -= damage;
 
         if (hitVFXPrefab != null)
@@ -256,7 +257,7 @@ public class RatEnemyController : MonoBehaviour
             isDead = true;
             Die();
         }
-           
+
     }
 
     private void Die()
@@ -314,6 +315,10 @@ public class RatEnemyController : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+    public void SetInfiniteModeHealthMultiplier(float multiplier)
+    {
+        infiniteModeHealthMultiplier = Mathf.Max(1f, multiplier);
     }
 
     public float GetCurrentHealth()

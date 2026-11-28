@@ -15,7 +15,7 @@ MonoBehaviour:
   enemyName: Meme Enemy
   maxHealth: 1
   moveSpeed: 10
-  detectionRange: 100
+  detectionRange: 1000
   attackDamage: 20
   attackRange: 1.5
   attackCooldown: 1

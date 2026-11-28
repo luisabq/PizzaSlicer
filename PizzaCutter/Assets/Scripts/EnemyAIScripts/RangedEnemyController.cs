@@ -37,6 +37,7 @@ public class RangedEnemyController : MonoBehaviour
 
     private bool isDead = false;
     private float currentHealth;
+    private float infiniteModeHealthMultiplier = 1f;
     private float attackTimer;
     private float windUpTimer;
 
@@ -61,7 +62,7 @@ public class RangedEnemyController : MonoBehaviour
             return;
         }
 
-        scaledMaxHealth = enemyData.maxHealth * LevelManager.HealthMultiplier;
+        scaledMaxHealth = enemyData.maxHealth * LevelManager.HealthMultiplier * infiniteModeHealthMultiplier;
         scaledAttackDamage = enemyData.attackDamage * LevelManager.DamageMultiplier;
         scaledXpReward = Mathf.RoundToInt(enemyData.xpReward * LevelManager.XpMultiplier);
 
@@ -290,9 +291,9 @@ public class RangedEnemyController : MonoBehaviour
         {
             isDead = true;
             Die();
-       
+
         }
-         
+
     }
 
     private void Die()
@@ -347,6 +348,11 @@ public class RangedEnemyController : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    public void SetInfiniteModeHealthMultiplier(float multiplier)
+    {
+        infiniteModeHealthMultiplier = Mathf.Max(1f, multiplier);
     }
 
     public float GetCurrentHealth()

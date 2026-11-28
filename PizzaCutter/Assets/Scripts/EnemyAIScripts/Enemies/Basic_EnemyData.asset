@@ -15,8 +15,10 @@ MonoBehaviour:
   enemyName: Basic Enemy
   maxHealth: 100
   moveSpeed: 3
-  detectionRange: 100
+  detectionRange: 1000
   attackDamage: 10
   attackRange: 1.5
   attackCooldown: 1
   xpReward: 10
+  healthReward: 10
+  healthDropChance: 0.4

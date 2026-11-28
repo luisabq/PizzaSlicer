@@ -22,10 +22,11 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private AudioClip attackSound;
     [Range(0f, 1f)][SerializeField] private float attackVolume = 1.0f;
 
-    
+
 
 
     private float currentHealth;
+    private float infiniteModeHealthMultiplier = 1f;
     private float attackTimer;
     private bool isDead = false;
 
@@ -50,7 +51,7 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
-        scaledMaxHealth = enemyData.maxHealth * LevelManager.HealthMultiplier;
+        scaledMaxHealth = enemyData.maxHealth * LevelManager.HealthMultiplier * infiniteModeHealthMultiplier;
         scaledAttackDamage = enemyData.attackDamage * LevelManager.DamageMultiplier;
         scaledXpReward = Mathf.RoundToInt(enemyData.xpReward * LevelManager.XpMultiplier);
 
@@ -118,8 +119,8 @@ public class EnemyController : MonoBehaviour
 
         if (attackTimer <= 0f)
         {
-           //sets a trigger to tell the animator to play the attack animation
-           GetComponentInChildren<Animator>().SetTrigger("AttackOn");
+            //sets a trigger to tell the animator to play the attack animation
+            GetComponentInChildren<Animator>().SetTrigger("AttackOn");
             DealDamageToPlayer();
             attackTimer = enemyData.attackCooldown;
         }
@@ -165,7 +166,7 @@ public class EnemyController : MonoBehaviour
 
         if (currentHealth <= 0f)
         {
-            isDead = true; 
+            isDead = true;
             Die();
         }
     }
@@ -177,7 +178,7 @@ public class EnemyController : MonoBehaviour
             col.enabled = false;
         }
 
-        
+
 
         Debug.Log($"{enemyData.enemyName} is ded. DED I TELL YA!");
 
@@ -227,6 +228,11 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    public void SetInfiniteModeHealthMultiplier(float multiplier)
+    {
+        infiniteModeHealthMultiplier = Mathf.Max(1f, multiplier);
+    }
+
     public float GetCurrentHealth()
     {
         return currentHealth;
@@ -259,7 +265,7 @@ public class EnemyController : MonoBehaviour
 
         yield return new WaitForSeconds(duration);
 
-        
+
         if (rb != null)
         {
             rb.linearVelocity = Vector3.zero;
@@ -268,7 +274,7 @@ public class EnemyController : MonoBehaviour
         if (agent != null)
         {
             //makes sure agent is in the correct position, then turns back on navmesh stuff
-            
+
             agent.enabled = true;
 
             if (UnityEngine.AI.NavMesh.SamplePosition(transform.position, out var hit, 1.5f, UnityEngine.AI.NavMesh.AllAreas))
