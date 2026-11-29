@@ -48,6 +48,7 @@ public class PlayerStats : MonoBehaviour
     public float healPercentFromLevel = 0.3f;
 
     private PlayerHealth playerHealth;
+    private int startingXpToNextLevel; //the Inspector value, so a restarted run needs the same XP as a fresh one
 
 
     //btw => lets you set the value and stuff without needing to do 'get' and 'return' stuff,
@@ -68,6 +69,7 @@ public class PlayerStats : MonoBehaviour
     private void Awake()
     {
         playerHealth = GetComponent<PlayerHealth>();
+        startingXpToNextLevel = xpToNextLevel;
     }
 
 
@@ -164,7 +166,7 @@ public class PlayerStats : MonoBehaviour
         // should reset all progression if a new run.
         currentLevel = 1;
         currentXP = 0;
-        xpToNextLevel = 50;
+        xpToNextLevel = startingXpToNextLevel;
         playerHealth = GetComponent<PlayerHealth>();
         Time.timeScale = 1f;
 

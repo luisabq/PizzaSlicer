@@ -38,6 +38,7 @@ public class RangedEnemyController : MonoBehaviour
     private bool isDead = false;
     private float currentHealth;
     private float infiniteModeHealthMultiplier = 1f;
+    private float infiniteModeXpMultiplier = 1f;
     private float attackTimer;
     private float windUpTimer;
 
@@ -64,7 +65,7 @@ public class RangedEnemyController : MonoBehaviour
 
         scaledMaxHealth = enemyData.maxHealth * LevelManager.HealthMultiplier * infiniteModeHealthMultiplier;
         scaledAttackDamage = enemyData.attackDamage * LevelManager.DamageMultiplier;
-        scaledXpReward = Mathf.RoundToInt(enemyData.xpReward * LevelManager.XpMultiplier);
+        scaledXpReward = Mathf.RoundToInt(enemyData.xpReward * LevelManager.XpMultiplier * infiniteModeXpMultiplier);
 
         currentHealth = scaledMaxHealth;
 
@@ -313,7 +314,9 @@ public class RangedEnemyController : MonoBehaviour
                 Quaternion.identity
             );
 
-            if (orbObject.TryGetComponent<EXPOrb>(out var orb))
+            //EXPOrb is on a child of the EXPStuff prefab, not the root, so search the children
+            EXPOrb orb = orbObject.GetComponentInChildren<EXPOrb>();
+            if (orb != null)
                 orb.SetXPValue(scaledXpReward);
         }
 
@@ -353,6 +356,12 @@ public class RangedEnemyController : MonoBehaviour
     public void SetInfiniteModeHealthMultiplier(float multiplier)
     {
         infiniteModeHealthMultiplier = Mathf.Max(1f, multiplier);
+    }
+
+    // Lets the infinite mode spawner raise the XP this enemy drops as you survive longer
+    public void SetInfiniteModeXpMultiplier(float multiplier)
+    {
+        infiniteModeXpMultiplier = Mathf.Max(1f, multiplier);
     }
 
     public float GetCurrentHealth()

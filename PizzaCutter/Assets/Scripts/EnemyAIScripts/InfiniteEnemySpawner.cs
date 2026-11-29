@@ -34,6 +34,10 @@ public class InfiniteEnemySpawner : MonoBehaviour
     [SerializeField] private float healthIncreasePerLevel = 0.1f;
     [SerializeField] private float maximumHealthMultiplier = 3f;
 
+    [Header("Enemy XP Scaling")]
+    [SerializeField] private float xpIncreasePerLevel = 0.1f;
+    [SerializeField] private float maximumXpMultiplier = 3f;
+
     private Transform player;
     private List<GameObject> activeEnemies = new List<GameObject>();
 
@@ -42,9 +46,13 @@ public class InfiniteEnemySpawner : MonoBehaviour
     private int currentDifficultyLevel;
     private int currentEnemyLimit;
     private float currentHealthMultiplier;
+    private float currentXpMultiplier;
 
     private void Start()
     {
+        //clears any level multipliers left over from the normal game so infinite mode only uses its own scaling
+        LevelManager.ResetDifficulty();
+
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
         if (playerObject != null)
@@ -77,6 +85,7 @@ public class InfiniteEnemySpawner : MonoBehaviour
         currentSpawnInterval = spawnInterval;
         currentEnemyLimit = maxActiveEnemies;
         currentHealthMultiplier = 1f;
+        currentXpMultiplier = 1f;
 
         StartCoroutine(SpawnEnemies());
     }
@@ -107,6 +116,11 @@ public class InfiniteEnemySpawner : MonoBehaviour
         currentHealthMultiplier = Mathf.Min(
             maximumHealthMultiplier,
             1f + (currentDifficultyLevel * healthIncreasePerLevel)
+        );
+
+        currentXpMultiplier = Mathf.Min(
+            maximumXpMultiplier,
+            1f + (currentDifficultyLevel * xpIncreasePerLevel)
         );
     }
 
@@ -143,18 +157,21 @@ public class InfiniteEnemySpawner : MonoBehaviour
         if (meleeController != null)
         {
             meleeController.SetInfiniteModeHealthMultiplier(currentHealthMultiplier);
+            meleeController.SetInfiniteModeXpMultiplier(currentXpMultiplier);
         }
 
         RangedEnemyController rangedController = enemy.GetComponent<RangedEnemyController>();
         if (rangedController != null)
         {
             rangedController.SetInfiniteModeHealthMultiplier(currentHealthMultiplier);
+            rangedController.SetInfiniteModeXpMultiplier(currentXpMultiplier);
         }
 
         RatEnemyController ratController = enemy.GetComponent<RatEnemyController>();
         if (ratController != null)
         {
             ratController.SetInfiniteModeHealthMultiplier(currentHealthMultiplier);
+            ratController.SetInfiniteModeXpMultiplier(currentXpMultiplier);
         }
 
         activeEnemies.Add(enemy);

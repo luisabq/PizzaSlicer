@@ -46,6 +46,15 @@ public class LevelManager : MonoBehaviour
     public static float SpeedMultiplier { get; private set; } = 1f;
     public static float XpMultiplier { get; private set; } = 1f;
 
+    // Puts every enemy multiplier back to normal, used by infinite mode since it has no LevelManager
+    public static void ResetDifficulty()
+    {
+        HealthMultiplier = 1f;
+        DamageMultiplier = 1f;
+        SpeedMultiplier = 1f;
+        XpMultiplier = 1f;
+    }
+
 
     public static bool IsLevelCompleted { get; private set; } = false;
 

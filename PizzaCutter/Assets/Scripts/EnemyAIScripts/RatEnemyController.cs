@@ -35,6 +35,7 @@ public class RatEnemyController : MonoBehaviour
     private Rigidbody rb;
     private float currentHealth;
     private float infiniteModeHealthMultiplier = 1f;
+    private float infiniteModeXpMultiplier = 1f;
     private float contactDamageTimer;
 
     //EnemyData values after the current level's difficulty multipliers are applied
@@ -58,7 +59,7 @@ public class RatEnemyController : MonoBehaviour
 
         scaledMaxHealth = enemyData.maxHealth * LevelManager.HealthMultiplier * infiniteModeHealthMultiplier;
         scaledAttackDamage = enemyData.attackDamage * LevelManager.DamageMultiplier;
-        scaledXpReward = Mathf.RoundToInt(enemyData.xpReward * LevelManager.XpMultiplier);
+        scaledXpReward = Mathf.RoundToInt(enemyData.xpReward * LevelManager.XpMultiplier * infiniteModeXpMultiplier);
 
         currentHealth = scaledMaxHealth;
 
@@ -280,7 +281,8 @@ public class RatEnemyController : MonoBehaviour
                 transform.position,
                 Quaternion.identity);
 
-            EXPOrb orb = orbObject.GetComponent<EXPOrb>();
+            //EXPOrb is on a child of the EXPStuff prefab, not the root, so search the children
+            EXPOrb orb = orbObject.GetComponentInChildren<EXPOrb>();
 
             if (orb != null)
                 orb.SetXPValue(scaledXpReward);
@@ -319,6 +321,12 @@ public class RatEnemyController : MonoBehaviour
     public void SetInfiniteModeHealthMultiplier(float multiplier)
     {
         infiniteModeHealthMultiplier = Mathf.Max(1f, multiplier);
+    }
+
+    // Lets the infinite mode spawner raise the XP this enemy drops as you survive longer
+    public void SetInfiniteModeXpMultiplier(float multiplier)
+    {
+        infiniteModeXpMultiplier = Mathf.Max(1f, multiplier);
     }
 
     public float GetCurrentHealth()
