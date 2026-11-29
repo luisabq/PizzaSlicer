@@ -21974,6 +21974,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 380391741040443205, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 396330704301115208, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -22010,6 +22014,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 463886343680245973, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 482720772689744315, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -22138,6 +22146,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 786106352159281930, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 798269753591081715, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -22198,6 +22210,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 861998654790940380, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 873320299548591987, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -22246,6 +22262,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 988442856019626828, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 988748781867446093, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -22290,6 +22310,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 1084332018049568464, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 1091616743630892132, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_Size.x
       value: 3.9317439
@@ -22322,6 +22346,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 1118358760880937050, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 1130582330703627262, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_Size.x
       value: 4.4348392
@@ -22414,6 +22442,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 1267336225905857274, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 1281634135247217681, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -22474,6 +22506,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 1462390559179424592, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 1466707227077613396, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -22482,6 +22518,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 1466753608917676483, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 1471867044630736452, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -22702,6 +22742,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 1903402171920528874, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 1908804686523143560, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_Intensity
       value: 60.77
@@ -23566,6 +23610,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 3909643403878208479, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 3911835327183307453, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -23926,6 +23974,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 4688921555054937243, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 4699768346379339502, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -25030,6 +25082,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 7414295454779593218, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 7425828651087465530, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -25158,6 +25214,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 7658524949321782719, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 7658815891101972380, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -25450,6 +25510,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 8273299041099846166, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 8274767443495862783, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -25494,6 +25558,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 8366889152317893906, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 8396650612322318050, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -25678,6 +25746,10 @@ PrefabInstance:
       propertyPath: counterText
       value: 
       objectReference: {fileID: 576553712}
+    - target: {fileID: 8844079077483190994, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+      propertyPath: deliverSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 960af72703d93d642959832c38d90adb, type: 3}
     - target: {fileID: 8865612687283935657, guid: 089bd1717ebf328428f85e840925a398, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647

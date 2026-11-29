@@ -4,7 +4,11 @@ using TMPro;
 public class DeliveryCounter : MonoBehaviour
 {
     public TextMeshProUGUI counterText; 
-    private static int totalDeliveryCount = 0; 
+    private static int totalDeliveryCount = 0;
+
+    [SerializeField] private AudioClip deliverSound;
+    [Range(0f, 1f)][SerializeField] private float deliverVolume = 1.0f;
+
 
     private void Start()
     {
@@ -15,7 +19,8 @@ public class DeliveryCounter : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            totalDeliveryCount++; 
+            totalDeliveryCount++;
+            AudioSource.PlayClipAtPoint(deliverSound, transform.position, deliverVolume);
             UpdateTextUI(); 
         }
     }
