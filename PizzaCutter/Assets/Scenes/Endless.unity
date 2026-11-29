@@ -5068,6 +5068,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1329458154536170176, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartEndlessRun
+      objectReference: {fileID: 0}
     - target: {fileID: 1610013831837532411, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -7351,6 +7355,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4608528726457832686, guid: 736f1ceaa9f46a74a9ee0f882c30943c, type: 3}
+--- !u!4 &407696319 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1599234074133016570, guid: 089bd1717ebf328428f85e840925a398, type: 3}
+  m_PrefabInstance: {fileID: 509327740354963233}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &427673200 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4600247728333101104, guid: 089bd1717ebf328428f85e840925a398, type: 3}
@@ -18177,7 +18186,7 @@ GameObject:
   - component: {fileID: 1568081491}
   - component: {fileID: 1568081490}
   m_Layer: 0
-  m_Name: Rain
+  m_Name: RainAudio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27079,9 +27088,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: RainParticle
       objectReference: {fileID: 0}
+    - target: {fileID: 3472395814899952492, guid: cab7c498481700440bfebab6847289b7, type: 3}
+      propertyPath: CollisionModule.type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3472395814899952492, guid: cab7c498481700440bfebab6847289b7, type: 3}
+      propertyPath: CollisionModule.m_Planes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3472395814899952492, guid: cab7c498481700440bfebab6847289b7, type: 3}
+      propertyPath: 'CollisionModule.m_Planes.Array.data[0]'
+      value: 
+      objectReference: {fileID: 407696319}
     - target: {fileID: 4228502650828184586, guid: cab7c498481700440bfebab6847289b7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 57.5
+      value: 46.8
       objectReference: {fileID: 0}
     - target: {fileID: 4228502650828184586, guid: cab7c498481700440bfebab6847289b7, type: 3}
       propertyPath: m_LocalPosition.y
@@ -27089,7 +27110,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4228502650828184586, guid: cab7c498481700440bfebab6847289b7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -6.1
       objectReference: {fileID: 0}
     - target: {fileID: 4228502650828184586, guid: cab7c498481700440bfebab6847289b7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -27118,6 +27139,14 @@ PrefabInstance:
     - target: {fileID: 4228502650828184586, guid: cab7c498481700440bfebab6847289b7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4271679395472723654, guid: cab7c498481700440bfebab6847289b7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8583698094388587057, guid: cab7c498481700440bfebab6847289b7, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 50000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

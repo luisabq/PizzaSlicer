@@ -97,6 +97,26 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
+    public void RestartEndlessRun()
+    {
+        CloseWithoutSound();
+
+        LevelManager levelManager = FindAnyObjectByType<LevelManager>();
+
+        if (levelManager != null)
+        {
+            levelManager.RestartEndlessMode();
+        }
+        else
+        {
+            Debug.LogWarning("[PauseMenu] No LevelManager found, loading the first level directly.");
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("Endless");
+        }
+    }
+
+
+
     // Goes back to the title screen and removes the persistent player so it doesnt follow you into the menu (hook the Main Menu button to this)
     public void QuitToMainMenu()
     {
