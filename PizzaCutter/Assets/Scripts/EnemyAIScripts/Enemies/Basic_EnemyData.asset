@@ -19,6 +19,6 @@ MonoBehaviour:
   attackDamage: 10
   attackRange: 1.5
   attackCooldown: 1
-  xpReward: 10
+  xpReward: 20
   healthReward: 10
   healthDropChance: 0.4
