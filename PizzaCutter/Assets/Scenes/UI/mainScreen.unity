@@ -2338,6 +2338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
   firstLevelScene: Level_01
+  endlessModeScene: Endless
   creditsPanel: {fileID: 0}
   settingsPanel: {fileID: 1549210560}
   startSound: {fileID: 8300000, guid: 2c15d83c1ff19f142adaf01691b8b30d, type: 3}
@@ -3334,7 +3335,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1629021519}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
-        m_MethodName: StartGame
+        m_MethodName: StartEndlessMode
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

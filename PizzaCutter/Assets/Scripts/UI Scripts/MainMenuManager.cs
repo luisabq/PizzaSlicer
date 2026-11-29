@@ -6,6 +6,7 @@ public class MainMenuManager : MonoBehaviour
 {
     [Header("Scene Names")]
     [SerializeField] private string firstLevelScene = "Level_01";
+    [SerializeField] private string endlessModeScene = "Endless";
 
     [Header("Optional UI Panels")]
     [SerializeField] private GameObject creditsPanel;
@@ -48,6 +49,27 @@ public class MainMenuManager : MonoBehaviour
      
         SceneTransitionManager.Instance.TransitionToScene("Level_01");
         //SceneManager.LoadScene(firstLevelScene);
+    }
+
+    public void StartEndlessMode()
+    {
+        if (startSound != null && SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlaySound(startSound, startVolume);
+        }
+
+        Time.timeScale = 1f;
+
+        if (SceneTransitionManager.Instance != null)
+        {
+            SceneTransitionManager.Instance.TransitionToScene(endlessModeScene);
+        }
+        else
+        {
+            Debug.LogError("[MainMenuManager] SceneTransitionManager Instance is missing!");
+
+            SceneManager.LoadScene(endlessModeScene);
+        }
     }
 
     public void OpenCredits()

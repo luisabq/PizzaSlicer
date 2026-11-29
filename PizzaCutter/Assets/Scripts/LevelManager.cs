@@ -344,6 +344,45 @@ public class LevelManager : MonoBehaviour
         RestartRunFromBeginning();
     }
 
+    public void RestartEndlessMode()
+    {
+        // Hide Game Over UI
+        if (gameOverUI != null)
+            gameOverUI.SetActive(false);
+
+        // Reset time
+        Time.timeScale = 1f;
+
+        // Reset player
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+
+        if (playerObject != null)
+        {
+            PlayerStats playerStats = playerObject.GetComponent<PlayerStats>();
+            PlayerHealth playerHealth = playerObject.GetComponent<PlayerHealth>();
+            PlayerWeaponManager weaponManager = playerObject.GetComponent<PlayerWeaponManager>();
+
+            if (playerStats != null)
+                playerStats.ResetForNewRun();
+
+            if (weaponManager != null)
+                weaponManager.ResetToStartingLoadout();
+
+            if (playerHealth != null)
+                playerHealth.ResetHealthForRestart();
+        }
+
+        // Reset upgrade system
+        if (LevelUpUI.Instance != null)
+            LevelUpUI.Instance.ResetForNewRun();
+
+        // Reload Endless Mode
+        if (SceneTransitionManager.Instance != null)
+            SceneTransitionManager.Instance.TransitionToScene("Endless");
+        else
+            SceneManager.LoadScene("Endless");
+    }
+
     // Both Game Over > Restart and Game Complete > Play Again start a fresh run.
     private void RestartRunFromBeginning()
     {
