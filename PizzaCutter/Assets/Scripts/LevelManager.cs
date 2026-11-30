@@ -380,8 +380,7 @@ public class LevelManager : MonoBehaviour
 
         //Reset deliveries 
 
-        DeliveryCounter deliveryCounter = playerObject.GetComponent<DeliveryCounter>();
-        deliveryCounter.totalDeliveryCount = 0;
+        DeliveryCounter.ResetCount();
 
         // Reload Endless Mode
         if (SceneTransitionManager.Instance != null)

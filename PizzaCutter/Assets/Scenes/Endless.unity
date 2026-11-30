@@ -5072,6 +5072,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: RestartEndlessRun
       objectReference: {fileID: 0}
+    - target: {fileID: 1338692236459261981, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
+      propertyPath: m_TagString
+      value: Delivery
+      objectReference: {fileID: 0}
     - target: {fileID: 1610013831837532411, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -5311,10 +5315,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1766390754032725741, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1528661411}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
 --- !u!1 &74582409
 GameObject:
@@ -17970,27 +17971,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1874725969798749303, guid: 1a33fe33c4cd1834ea81c34928c4ecdb, type: 3}
---- !u!1 &1528661398 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1766390754032725741, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
-  m_PrefabInstance: {fileID: 70452731}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1528661411
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1528661398}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2cd27e037d6481340af8827086d7f9d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DeliveryCounter
-  counterText: {fileID: 0}
-  totalDeliveryCount: 0
-  deliverSound: {fileID: 0}
-  deliverVolume: 1
 --- !u!1 &1530841581 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2853456867793603102, guid: 089bd1717ebf328428f85e840925a398, type: 3}
