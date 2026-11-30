@@ -370,17 +370,30 @@ public class LevelManager : MonoBehaviour
 
             if (playerHealth != null)
                 playerHealth.ResetHealthForRestart();
+
+            
         }
 
         // Reset upgrade system
         if (LevelUpUI.Instance != null)
             LevelUpUI.Instance.ResetForNewRun();
 
+        //Reset deliveries 
+
+        DeliveryCounter deliveryCounter = playerObject.GetComponent<DeliveryCounter>();
+        deliveryCounter.totalDeliveryCount = 0;
+
         // Reload Endless Mode
         if (SceneTransitionManager.Instance != null)
             SceneTransitionManager.Instance.TransitionToScene("Endless");
         else
+        {
             SceneManager.LoadScene("Endless");
+        }
+
+        StartCoroutine(PositionPlayerAtSpawn());
+        Debug.Log("Restarting endless mode");
+
     }
 
     // Both Game Over > Restart and Game Complete > Play Again start a fresh run.

@@ -4,7 +4,7 @@ using TMPro;
 public class DeliveryCounter : MonoBehaviour
 {
     public TextMeshProUGUI counterText; 
-    private static int totalDeliveryCount = 0;
+    public int totalDeliveryCount = 0;
 
     [SerializeField] private AudioClip deliverSound;
     [Range(0f, 1f)][SerializeField] private float deliverVolume = 1.0f;
