@@ -3,8 +3,14 @@ using TMPro;
 
 public class DeliveryCounter : MonoBehaviour
 {
+    private const string HighScoreKey = "DeliveryHighScore";
+
     public TextMeshProUGUI counterText;
+    [SerializeField] private TextMeshProUGUI highScoreText;
+
+
     public static int totalDeliveryCount = 0;
+    public static int highScoreCount = 0;
 
     private static DeliveryCounter instance;
 
@@ -14,6 +20,8 @@ public class DeliveryCounter : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        highScoreCount = PlayerPrefs.GetInt(HighScoreKey, 0);
+
         GameObject deliveryObject = GameObject.FindGameObjectWithTag("Delivery");
 
         if (deliveryObject != null)
@@ -32,6 +40,14 @@ public class DeliveryCounter : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             totalDeliveryCount++;
+
+            if (totalDeliveryCount > highScoreCount)
+            {
+                highScoreCount = totalDeliveryCount;
+                PlayerPrefs.SetInt(HighScoreKey, highScoreCount);
+                PlayerPrefs.Save();
+            }
+
             AudioSource.PlayClipAtPoint(deliverSound, transform.position, deliverVolume);
             instance.UpdateTextUI();
         }
@@ -43,6 +59,12 @@ public class DeliveryCounter : MonoBehaviour
         {
             counterText.text = "Deliveries: " + totalDeliveryCount;
         }
+
+        if (highScoreText != null)
+        {
+            highScoreText.text = "Best: " + highScoreCount;
+        }
+
     }
 
     public static void ResetCount()
