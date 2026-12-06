@@ -64,7 +64,7 @@ public class PlayerStatsUI : MonoBehaviour
         healthText.text = $"Health: {Mathf.CeilToInt(hpCurrent)} / {Mathf.CeilToInt(hpMax)}";
 
         //when you die
-        if(hpCurrent <= 0) healthText.text = $"you've been promoted to customer";
+        if(hpCurrent <= 0) healthText.text = $"you're fired >:(";
 
 
         //the number for level
