@@ -32151,6 +32151,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3700639073445937377, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
+      propertyPath: m_text
+      value: Hold and drag your finger to move around and defeat enemies!
+      objectReference: {fileID: 0}
     - target: {fileID: 3804240717883189764, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
       propertyPath: m_Type
       value: 0
