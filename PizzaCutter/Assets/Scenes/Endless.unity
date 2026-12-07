@@ -11621,7 +11621,7 @@ GameObject:
   - component: {fileID: 1108314409}
   m_Layer: 5
   m_Name: Highscore
-  m_TagString: Delivery
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
