@@ -5285,6 +5285,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5606460996792810122, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
+      propertyPath: xpToNextLevel
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 5606460996792810122, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
+      propertyPath: neededXPPerLevelScale
+      value: 1.15
+      objectReference: {fileID: 0}
     - target: {fileID: 5765328418532361455, guid: ce8ede2a248b3074891bb3fac84b8e49, type: 3}
       propertyPath: m_IsActive
       value: 0

@@ -2401,8 +2401,8 @@ MonoBehaviour:
   pickupRadiusPerPoint: 0.5
   currentLevel: 1
   currentXP: 0
-  xpToNextLevel: 100
-  neededXPPerLevelScale: 1.2
+  xpToNextLevel: 60
+  neededXPPerLevelScale: 1.15
   healPercentFromLevel: 0.3
 --- !u!114 &4897708031516837856
 MonoBehaviour:

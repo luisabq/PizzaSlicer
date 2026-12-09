@@ -41,8 +41,8 @@ public class PlayerStats : MonoBehaviour
     [Header("Level System")]
     public int currentLevel = 1;
     public int currentXP = 0;
-    public int xpToNextLevel = 100;
-    public float neededXPPerLevelScale = 1.25f;
+    public int xpToNextLevel = 60;
+    public float neededXPPerLevelScale = 1.15f;
     //public float healthIncreasePerLevel = 20f;
     //public float damageIncreasePerLevel = 5f;
     public float healPercentFromLevel = 0.3f;
